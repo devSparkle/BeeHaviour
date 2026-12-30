@@ -5,7 +5,7 @@
 	"tasks": [
 		{
 			"label": "Pull submodules",
-			"detail": "Gets the runtime modules of the example project (examples/BehaviorTree3).",
+			"detail": "Gets the runtime modules of the example project (extension/examples/BehaviorTree3).",
 			"type": "shell",
 			"command": "git submodule update --init",
 			"presentation": {
@@ -18,6 +18,9 @@
 			"detail": "Gets the packages in package.json (codicons).",
 			"type": "shell",
 			"command": "bun install",
+			"options": {
+				"cwd": "${workspaceFolder}/extension"
+			},
 			"presentation": {
 				"reveal": "silent"
 			},

@@ -11,8 +11,8 @@
 			"request": "launch",
 			"preLaunchTask": "Prepare",
 			"args": [
-				"--extensionDevelopmentPath=${workspaceFolder}",
-				"${workspaceFolder}/examples"
+				"--extensionDevelopmentPath=${workspaceFolder}/extension",
+				"${workspaceFolder}/extension/examples"
 			]
 		}
 	]
