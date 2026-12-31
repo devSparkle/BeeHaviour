@@ -11,7 +11,7 @@ Download the extension from the [Visual Studio Marketplace][Extension-VSCode] or
 
 ### Commands
 
-All commands are in the Command Palette. Just type **BeeTree** to see a list of currently relevant ones.
+All commands are in the Command Palette. Just type **BeeHaviour** to see a list of currently relevant ones.
 
 | Command | Action |
 | --- | --- |
@@ -44,18 +44,18 @@ of a node.
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `beetrees.referenceViewport` | `{ "width": 1600, "height": 900 }` | Node positions in the tree file are fractions of a workspace that is 20 times this size. A larger size puts more space between the nodes. |
-| `beetrees.keybinds` | `F`, `G`, `J`, `K`, `Space`, `H` | Keys for delete, duplicate, linked duplicate, edit, add node, and help. An empty value turns a key off. |
-| `beetrees.mouseWheel` | `pan` | `pan`: scroll pans, and `Ctrl`+scroll or a pinch zooms. `zoom`: scroll zooms, as in the Studio plugin. |
-| `beetrees.taskFileExtension` | `.luau` | File extension of new task files. |
-| `beetrees.openTaskBeside` | `true` | Open task files next to the tree editor. |
-| `beetrees.openTreesInEditor` | `true` | Open behavior tree files in the tree editor. Other `default.project.json` files still open as text. |
+| `beehaviour.referenceViewport` | `{ "width": 1600, "height": 900 }` | Node positions in the tree file are fractions of a workspace that is 20 times this size. A larger size puts more space between the nodes. |
+| `beehaviour.keybinds` | `F`, `G`, `J`, `K`, `Space`, `H` | Keys for delete, duplicate, linked duplicate, edit, add node, and help. An empty value turns a key off. |
+| `beehaviour.mouseWheel` | `pan` | `pan`: scroll pans, and `Ctrl`+scroll or a pinch zooms. `zoom`: scroll zooms, as in the Studio plugin. |
+| `beehaviour.taskFileExtension` | `.luau` | File extension of new task files. |
+| `beehaviour.openTaskBeside` | `true` | Open task files next to the tree editor. |
+| `beehaviour.openTreesInEditor` | `true` | Open behavior tree files in the tree editor. Other `default.project.json` files still open as text. |
 
 ## Usage
 
-- **Make a tree:** right-click a folder in the Explorer and select **New Behavior Tree**. You can also run **BeeTrees: New Behavior Tree** from the Command Palette.
+- **Make a tree:** right-click a folder in the Explorer and select **New Behavior Tree**. You can also run **BeeHaviour: New Behavior Tree** from the Command Palette.
 - **Open a tree:** open its `default.project.json`. A behavior tree file opens in the tree editor. Other `default.project.json` files, such as your main Rojo project, open as text. You can also right-click the file and select **Open in Behavior Tree Editor**, or use the button in the editor title bar.
-- **Open as text:** use the `{}` button in the editor title bar. The file then stays text until you close it. To always open trees as text, set `beetrees.openTreesInEditor` to `false`.
+- **Open as text:** use the `{}` button in the editor title bar. The file then stays text until you close it. To always open trees as text, set `beehaviour.openTreesInEditor` to `false`.
 - **Save, undo, and redo:** these work as in a text file (`Ctrl+S`, `Ctrl+Z`, `Ctrl+Y`).
 
 > [!IMPORTANT]
@@ -83,7 +83,7 @@ Guard (Folder, tag "_BTree")
   Zoom, WorkspaceX, WorkspaceY
 ```
 
-The `Outputs` and `Link` ObjectValues point to node folders through the `Rojo_Id` and `Rojo_Target_Value` attributes. When a node folder has a different name from its node (for example when two nodes have the same name), the `BeeTrees_Name` attribute keeps the node name.
+The `Outputs` and `Link` ObjectValues point to node folders through the `Rojo_Id` and `Rojo_Target_Value` attributes. When a node folder has a different name from its node (for example when two nodes have the same name), the `BeeHaviour_Name` attribute keeps the node name.
 
 The tree name is the name of the folder and the `name` field in `default.project.json`. Tree nodes use this name as their `TreeID`.
 
@@ -116,5 +116,5 @@ Ensure you have `bun` installed. This project does not use `npm`.
 
 Open the root folder of the repository in VS Code and push `F5` to start an Extension Development Host with the example project. A full development environment will be prepared for you.
 
-[Extension-VSCode]: https://marketplace.visualstudio.com/items?itemName=devSparkle.BeeTrees
-[Extension-VSX]: https://open-vsx.org/extension/devSparkle/BeeTrees
+[Extension-VSCode]: https://marketplace.visualstudio.com/items?itemName=devSparkle.BeeHaviour
+[Extension-VSX]: https://open-vsx.org/extension/devSparkle/BeeHaviour

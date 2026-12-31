@@ -1,5 +1,5 @@
 {
-	"name": "BeeTrees",
+	"name": "BeeHaviour",
 	"emitLegacyScripts": false,
 	"tree": {
 		"$className": "DataModel",

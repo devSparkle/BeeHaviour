@@ -114,22 +114,22 @@ test("Node names do not have to be unique: the folder key is unique, and an attr
 	const json = JSON.parse(format.serializeTree(tree));
 	const folders = json.tree.Nodes;
 	assert.ok(folders.Attack && folders.Attack_2, "Two nodes with the same name get different keys");
-	assert.strictEqual(folders.Attack.$attributes.BeeTrees_Name, undefined, "No attribute when the name is the key");
-	assert.strictEqual(folders.Attack_2.$attributes.BeeTrees_Name, "Attack");
+	assert.strictEqual(folders.Attack.$attributes.BeeHaviour_Name, undefined, "No attribute when the name is the key");
+	assert.strictEqual(folders.Attack_2.$attributes.BeeHaviour_Name, "Attack");
 	assert.deepStrictEqual(Object.keys(json.tree.Tasks).filter((key) => key !== "$className"), ["Attack", "Attack_2", "_$odd"], "Module keys are unique and do not start with $");
-	assert.ok(folders.Type && !folders.Type.$attributes.BeeTrees_Name, "A node can have the name of a child of a node folder");
-	assert.ok(folders._$weird && folders._$weird.$attributes.BeeTrees_Name === "$weird", "A name with $ gets another key");
-	assert.ok(folders.Root && !folders.Root.$attributes.BeeTrees_Name, "The active root keeps the key Root");
+	assert.ok(folders.Type && !folders.Type.$attributes.BeeHaviour_Name, "A node can have the name of a child of a node folder");
+	assert.ok(folders._$weird && folders._$weird.$attributes.BeeHaviour_Name === "$weird", "A name with $ gets another key");
+	assert.ok(folders.Root && !folders.Root.$attributes.BeeHaviour_Name, "The active root keeps the key Root");
 
 	// The names come back, and the attribute does not show in the node attributes
 	const parsed = format.parseTree(JSON.stringify(json));
 	assert.deepStrictEqual(parsed.nodes.map((node) => node.name), ["Root", "Attack", "Attack", "Odd", "Type", "$weird"]);
-	assert.ok(parsed.nodes.every((node) => node.attributes.BeeTrees_Name === undefined));
+	assert.ok(parsed.nodes.every((node) => node.attributes.BeeHaviour_Name === undefined));
 
 	// Keys stay stable: a rename of the first "Attack" does not move the key of the second
 	parsed.nodes[1].name = "Strike";
 	const renamed = JSON.parse(format.serializeTree(parsed, json)).tree.Nodes;
-	assert.ok(renamed.Strike && renamed.Attack_2 && renamed.Attack_2.$attributes.BeeTrees_Name === "Attack");
+	assert.ok(renamed.Strike && renamed.Attack_2 && renamed.Attack_2.$attributes.BeeHaviour_Name === "Attack");
 
 	// A second save of an unchanged tree gives the same text
 	const text = format.serializeTree(parsed, json);
@@ -190,21 +190,21 @@ test("An Overture task is an External Task whose Source is a generated bridge", 
 	const nodes = json.tree.Nodes;
 	const tasks = json.tree.Tasks;
 	assert.strictEqual(nodes.A.Type.$properties.Value, "External Task");
-	assert.strictEqual(nodes.A.$attributes.BeeTrees_Overture, "Attack");
+	assert.strictEqual(nodes.A.$attributes.BeeHaviour_Overture, "Attack");
 	assert.strictEqual(nodes.A.Parameters.Module, undefined, "The module name is only in the attribute");
 	const bridgeId = nodes.A.Parameters.Source.$attributes.Rojo_Target_Value;
 	assert.strictEqual(nodes.B.Parameters.Source.$attributes.Rojo_Target_Value, bridgeId, "Nodes with the same module name share one bridge");
 	assert.notStrictEqual(nodes.C.Parameters.Source.$attributes.Rojo_Target_Value, bridgeId);
 	assert.strictEqual(nodes.D.Parameters.Source, undefined, "No bridge without a module name");
-	assert.strictEqual(nodes.D.$attributes.BeeTrees_Overture, "");
+	assert.strictEqual(nodes.D.$attributes.BeeHaviour_Overture, "");
 
 	assert.strictEqual(tasks.Attack.$path, "Attack.luau", "The task file keeps its key");
 	const bridge = tasks.Attack_2;
 	assert.strictEqual(bridge.$className, "ModuleScript");
 	assert.strictEqual(bridge.$path, undefined);
-	assert.deepStrictEqual(bridge.$attributes, { Rojo_Id: bridgeId, BeeTrees_Overture: "Attack" });
+	assert.deepStrictEqual(bridge.$attributes, { Rojo_Id: bridgeId, BeeHaviour_Overture: "Attack" });
 	assert.ok(bridge.$properties.Source.includes("return require(game:GetService(\"ReplicatedStorage\"):WaitForChild(\"Overture\")):LoadLibrary(\"Attack\")\n"));
-	assert.strictEqual(tasks.Patrol.$attributes.BeeTrees_Overture, "Patrol");
+	assert.strictEqual(tasks.Patrol.$attributes.BeeHaviour_Overture, "Patrol");
 	assert.strictEqual(Object.keys(tasks).filter((key) => !key.startsWith("$")).length, 3);
 });
 
@@ -242,7 +242,7 @@ test("A module name with quotes and control characters gives a valid Luau string
 
 test("An External Task without the Overture attribute is a normal task", () => {
 	const { json } = buildOverture();
-	delete json.tree.Nodes.A.$attributes.BeeTrees_Overture;
+	delete json.tree.Nodes.A.$attributes.BeeHaviour_Overture;
 	const a = format.parseTree(JSON.stringify(json)).nodes.find((n) => n.id === "bt-a");
 	assert.strictEqual(a.type, "Task");
 	assert.strictEqual(a.task, json.tree.Nodes.A.Parameters.Source.$attributes.Rojo_Target_Value);

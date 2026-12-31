@@ -3,7 +3,7 @@
 registry = "test"
 
 [[package]]
-name = "devsparkle/beetrees"
+name = "devsparkle/beehaviour"
 version = "0.1.0"
 dependencies = []
 
