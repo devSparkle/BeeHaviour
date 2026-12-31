@@ -2,10 +2,6 @@
 	"name": "BeeHaviour",
 	"emitLegacyScripts": false,
 	"tree": {
-		"$path": "BehaviorTreeCreator.lua",
-		
-		"BehaviorTree5": {
-			"$path": "BehaviorTree3.lua"
-		}
+		"$path": "src"
 	}
 }
