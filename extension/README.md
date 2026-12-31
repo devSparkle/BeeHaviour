@@ -89,26 +89,25 @@ The tree name is the name of the folder and the `name` field in `default.project
 
 ## Running the trees
 
-Get `BehaviorTreeCreator.lua` and `BehaviorTree3.lua` from [Defaultio/BehaviorTree3](https://github.com/Defaultio/BehaviorTree3) and put them into your Rojo project. `BehaviorTreeCreator` requires a child module with the name `BehaviorTree5`:
+Add [BeeHaviour](https://github.com/devSparkle/BeeHaviour/tree/main/package) to your game using Wally:
 
-```json
-"BehaviorTreeCreator": {
-  "$path": "BehaviorTree3/BehaviorTreeCreator.lua",
-  "BehaviorTree5": {
-    "$path": "BehaviorTree3/BehaviorTree3.lua"
-  }
-}
+```toml
+[dependencies]
+BeeHaviour = "devsparkle/beehaviour@0.1.0"
 ```
 
 Then run the trees from your game code:
 
 ```lua
-local BehaviorTreeCreator = require(ReplicatedStorage.BehaviorTreeCreator)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
+
+local BehaviorTreeCreator = require(ReplicatedStorage.Packages.BeeHaviour)
 local Tree = BehaviorTreeCreator:Create(ServerStorage.Trees.Guard)
 Tree:Run(entity)
 ```
 
-`examples/` contains a full Rojo project with a sample tree. `examples/BehaviorTree3/` is a Git submodule of [Defaultio/BehaviorTree3](https://github.com/Defaultio/BehaviorTree3). Clone with `git clone --recurse-submodules`, or run `git submodule update --init` after you clone. Then run `rojo build examples/default.project.json -o Example.rbxlx`.
+`examples/` contains a full Rojo project with a sample tree. Run `rojo build examples/default.project.json -o Example.rbxlx`.
 
 ## Development
 
