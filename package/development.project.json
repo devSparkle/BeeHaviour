@@ -1,0 +1,13 @@
+{
+	"name": "BeeTrees",
+	"emitLegacyScripts": false,
+	"tree": {
+		"$className": "DataModel",
+		
+		"ReplicatedStorage": {
+			"Codebase": {
+				"$path": "src"
+			}
+		}
+	}
+}

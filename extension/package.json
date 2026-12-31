@@ -25,7 +25,8 @@
 	"main": "./extension.js",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/devSparkle/BeeTrees.git"
+		"url": "https://github.com/devSparkle/BeeTrees.git",
+		"directory": "extension"
 	},
 	"scripts": {
 		"test": "bun test",

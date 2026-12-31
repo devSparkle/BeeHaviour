@@ -1,11 +1,7 @@
-.vscode/**
-.git/**
-.gitmodules
 Plugin.rbxmx
 examples/**
 test/**
 **/*.vsix
-.gitignore
 # The webview only uses the codeicons font and its CSS. Excluding the rest here
 # massively reduces package size.
 node_modules/@vscode/codicons/**
