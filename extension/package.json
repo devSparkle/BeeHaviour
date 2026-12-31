@@ -2,7 +2,7 @@
 	"name": "beehaviour",
 	"displayName": "BeeHaviour: Behavior Tree Editor",
 	"description": "Visual behavior tree editor for Roblox projects using Rojo.",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"publisher": "devsparkle",
 	"license": "GPL-3.0-only",
 	"engines": {
