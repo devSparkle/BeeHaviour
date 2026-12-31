@@ -1,8 +1,8 @@
 {
-	"name": "beetrees",
-	"displayName": "BeeTrees: Behavior Tree Editor",
+	"name": "beehaviour",
+	"displayName": "BeeHaviour: Behavior Tree Editor",
 	"description": "Visual behavior tree editor for Roblox projects using Rojo.",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"publisher": "devsparkle",
 	"license": "GPL-3.0-only",
 	"engines": {
@@ -25,7 +25,7 @@
 	"main": "./extension.js",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/devSparkle/BeeTrees.git",
+		"url": "https://github.com/devSparkle/BeeHaviour.git",
 		"directory": "extension"
 	},
 	"scripts": {
@@ -38,7 +38,7 @@
 	"contributes": {
 		"customEditors": [
 			{
-				"viewType": "beetrees.treeEditor",
+				"viewType": "beehaviour.treeEditor",
 				"displayName": "Behavior Tree Editor",
 				"selector": [
 					{
@@ -50,262 +50,262 @@
 		],
 		"commands": [
 			{
-				"command": "beetrees.newTree",
+				"command": "beehaviour.newTree",
 				"title": "New Behavior Tree",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.openEditor",
+				"command": "beehaviour.openEditor",
 				"title": "Open in Behavior Tree Editor",
-				"category": "BeeTrees",
+				"category": "BeeHaviour",
 				"icon": "$(type-hierarchy)"
 			},
 			{
-				"command": "beetrees.openAsText",
+				"command": "beehaviour.openAsText",
 				"title": "Open Behavior Tree as Text",
-				"category": "BeeTrees",
+				"category": "BeeHaviour",
 				"icon": "$(json)"
 			},
 			{
-				"command": "beetrees.addNode",
+				"command": "beehaviour.addNode",
 				"title": "Add Node",
-				"category": "BeeTrees",
+				"category": "BeeHaviour",
 				"icon": "$(add)"
 			},
 			{
-				"command": "beetrees.showHelp",
+				"command": "beehaviour.showHelp",
 				"title": "Show Help",
-				"category": "BeeTrees",
+				"category": "BeeHaviour",
 				"icon": "$(question)"
 			},
 			{
-				"command": "beetrees.zoomIn",
+				"command": "beehaviour.zoomIn",
 				"title": "Zoom In",
-				"category": "BeeTrees",
+				"category": "BeeHaviour",
 				"icon": "$(zoom-in)"
 			},
 			{
-				"command": "beetrees.zoomOut",
+				"command": "beehaviour.zoomOut",
 				"title": "Zoom Out",
-				"category": "BeeTrees",
+				"category": "BeeHaviour",
 				"icon": "$(zoom-out)"
 			},
 			{
-				"command": "beetrees.fitTree",
+				"command": "beehaviour.fitTree",
 				"title": "Show the Full Tree",
-				"category": "BeeTrees",
+				"category": "BeeHaviour",
 				"icon": "$(screen-full)"
 			},
 			{
-				"command": "beetrees.connectTo",
+				"command": "beehaviour.connectTo",
 				"title": "Connect Node To...",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.disconnect",
+				"command": "beehaviour.disconnect",
 				"title": "Disconnect Node from Parent",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.moveNode",
+				"command": "beehaviour.moveNode",
 				"title": "Move Node...",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.resizeNode",
+				"command": "beehaviour.resizeNode",
 				"title": "Resize Node...",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.duplicateNode",
+				"command": "beehaviour.duplicateNode",
 				"title": "Duplicate Node",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.duplicateNodeNewFile",
+				"command": "beehaviour.duplicateNodeNewFile",
 				"title": "Duplicate Task with New File",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.editNode",
+				"command": "beehaviour.editNode",
 				"title": "Edit Task or Open Tree",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.deleteNode",
+				"command": "beehaviour.deleteNode",
 				"title": "Delete Node",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.nodeActions",
+				"command": "beehaviour.nodeActions",
 				"title": "Node Actions...",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			},
 			{
-				"command": "beetrees.accessibilityHelp",
+				"command": "beehaviour.accessibilityHelp",
 				"title": "Accessibility Help",
-				"category": "BeeTrees"
+				"category": "BeeHaviour"
 			}
 		],
 		"menus": {
 			"explorer/context": [
 				{
-					"command": "beetrees.newTree",
+					"command": "beehaviour.newTree",
 					"when": "explorerResourceIsFolder",
 					"group": "navigation@10"
 				},
 				{
-					"command": "beetrees.openEditor",
+					"command": "beehaviour.openEditor",
 					"when": "resourceFilename == default.project.json",
 					"group": "navigation@11"
 				}
 			],
 			"editor/title": [
 				{
-					"command": "beetrees.openEditor",
+					"command": "beehaviour.openEditor",
 					"when": "resourceFilename == default.project.json && activeEditor == workbench.editors.files.textFileEditor",
 					"group": "navigation"
 				},
 				{
-					"command": "beetrees.openAsText",
-					"when": "activeCustomEditorId == beetrees.treeEditor",
+					"command": "beehaviour.openAsText",
+					"when": "activeCustomEditorId == beehaviour.treeEditor",
 					"group": "navigation"
 				}
 			],
 			"webview/context": [
 				{
-					"command": "beetrees.connectTo",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'node' && beetreesCanConnect",
+					"command": "beehaviour.connectTo",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'node' && beehaviourCanConnect",
 					"group": "1_connect@1"
 				},
 				{
-					"command": "beetrees.disconnect",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'node' && beetreesHasParent",
+					"command": "beehaviour.disconnect",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'node' && beehaviourHasParent",
 					"group": "1_connect@2"
 				},
 				{
-					"command": "beetrees.moveNode",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'node'",
+					"command": "beehaviour.moveNode",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'node'",
 					"group": "2_layout@1"
 				},
 				{
-					"command": "beetrees.resizeNode",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'node'",
+					"command": "beehaviour.resizeNode",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'node'",
 					"group": "2_layout@2"
 				},
 				{
-					"command": "beetrees.editNode",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'node' && beetreesCanEdit",
+					"command": "beehaviour.editNode",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'node' && beehaviourCanEdit",
 					"group": "3_edit@1"
 				},
 				{
-					"command": "beetrees.duplicateNode",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'node'",
+					"command": "beehaviour.duplicateNode",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'node'",
 					"group": "3_edit@2"
 				},
 				{
-					"command": "beetrees.duplicateNodeNewFile",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'node' && beetreesIsTask",
+					"command": "beehaviour.duplicateNodeNewFile",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'node' && beehaviourIsTask",
 					"group": "3_edit@3"
 				},
 				{
-					"command": "beetrees.deleteNode",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'node'",
+					"command": "beehaviour.deleteNode",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'node'",
 					"group": "4_delete@1"
 				},
 				{
-					"command": "beetrees.addNode",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'canvas'",
+					"command": "beehaviour.addNode",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'canvas'",
 					"group": "1_add@1"
 				},
 				{
-					"command": "beetrees.fitTree",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'canvas'",
+					"command": "beehaviour.fitTree",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'canvas'",
 					"group": "2_view@1"
 				},
 				{
-					"command": "beetrees.zoomIn",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'canvas'",
+					"command": "beehaviour.zoomIn",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'canvas'",
 					"group": "2_view@2"
 				},
 				{
-					"command": "beetrees.zoomOut",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'canvas'",
+					"command": "beehaviour.zoomOut",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'canvas'",
 					"group": "2_view@3"
 				},
 				{
-					"command": "beetrees.showHelp",
-					"when": "webviewId == 'beetrees.treeEditor' && webviewSection == 'canvas'",
+					"command": "beehaviour.showHelp",
+					"when": "webviewId == 'beehaviour.treeEditor' && webviewSection == 'canvas'",
 					"group": "3_help@1"
 				}
 			],
 			"commandPalette": [
 				{
-					"command": "beetrees.addNode",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.addNode",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.showHelp",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.showHelp",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.zoomIn",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.zoomIn",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.zoomOut",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.zoomOut",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.fitTree",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.fitTree",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.connectTo",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.connectTo",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.disconnect",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.disconnect",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.moveNode",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.moveNode",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.resizeNode",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.resizeNode",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.duplicateNode",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.duplicateNode",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.duplicateNodeNewFile",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.duplicateNodeNewFile",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.editNode",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.editNode",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.deleteNode",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.deleteNode",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.nodeActions",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.nodeActions",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				},
 				{
-					"command": "beetrees.accessibilityHelp",
-					"when": "activeCustomEditorId == beetrees.treeEditor"
+					"command": "beehaviour.accessibilityHelp",
+					"when": "activeCustomEditorId == beehaviour.treeEditor"
 				}
 			]
 		},
 		"configuration": {
-			"title": "BeeTrees",
+			"title": "BeeHaviour",
 			"properties": {
-				"beetrees.referenceViewport": {
+				"beehaviour.referenceViewport": {
 					"type": "object",
 					"default": {
 						"width": 1600,
@@ -321,7 +321,7 @@
 					},
 					"markdownDescription": "Node positions in the tree file are fractions of a workspace that is 20 times this size. The editor uses this size to convert positions to pixels. A larger size puts more space between the nodes."
 				},
-				"beetrees.keybinds": {
+				"beehaviour.keybinds": {
 					"type": "object",
 					"default": {
 						"Delete": "F",
@@ -353,7 +353,7 @@
 					},
 					"markdownDescription": "The keys of the editor actions. The actions apply to the focused node or, when no node has focus, to the node (or line) under the mouse. Use `Space` for the space bar. An empty value turns the key off."
 				},
-				"beetrees.mouseWheel": {
+				"beehaviour.mouseWheel": {
 					"type": "string",
 					"enum": [
 						"pan",
@@ -366,7 +366,7 @@
 					],
 					"description": "What the mouse wheel and trackpad scroll do in the tree editor."
 				},
-				"beetrees.taskFileExtension": {
+				"beehaviour.taskFileExtension": {
 					"type": "string",
 					"enum": [
 						".luau",
@@ -375,12 +375,12 @@
 					"default": ".luau",
 					"description": "The file extension of new task files."
 				},
-				"beetrees.openTaskBeside": {
+				"beehaviour.openTaskBeside": {
 					"type": "boolean",
 					"default": true,
 					"description": "Open task files next to the tree editor."
 				},
-				"beetrees.openTreesInEditor": {
+				"beehaviour.openTreesInEditor": {
 					"type": "boolean",
 					"default": true,
 					"description": "Open behavior tree files in the Behavior Tree Editor. Other default.project.json files still open as text."
@@ -389,9 +389,9 @@
 		},
 		"keybindings": [
 			{
-				"command": "beetrees.accessibilityHelp",
+				"command": "beehaviour.accessibilityHelp",
 				"key": "alt+f1",
-				"when": "activeCustomEditorId == beetrees.treeEditor"
+				"when": "activeCustomEditorId == beehaviour.treeEditor"
 			}
 		]
 	}

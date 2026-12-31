@@ -1,4 +1,4 @@
-# BeeTrees
+# BeeHaviour
 
 A visual behavior tree editor for Visual Studio Code, based on the awesome work of tyridge77 and defaultio in [BehaviorTree](https://github.com/Defaultio/BehaviorTree3).
 
@@ -11,7 +11,7 @@ This repository is split into two parts. The intructions for getting started wit
 
 ## License and credits
 
-BeeTrees is licensed under the GNU General Public License, version 3. See the `LICENSE` file.
+BeeHaviour is licensed under the GNU General Public License, version 3. See the `LICENSE` file.
 
 It is based on the BTrees Studio plugin and the BehaviorTree3 / BehaviorTree5 modules:
 

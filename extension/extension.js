@@ -8,7 +8,7 @@ const { validateTree } = require("./src/validate");
 const { taskPathEdits } = require("./src/taskPaths");
 const libraries = require("./src/libraries");
 
-const VIEW_TYPE = "beetrees.treeEditor";
+const VIEW_TYPE = "beehaviour.treeEditor";
 const TREE_FILE = "default.project.json";
 
 const TASK_TEMPLATE = fs.readFileSync(path.join(__dirname, "task-template.luau"), "utf8");
@@ -17,7 +17,7 @@ const INVALID_FILE_CHARACTERS = /[\\/:*?"<>|\u0000-\u001f]/g;
 const INVALID_NAME = /[\\/:*?"<>|\u0000-\u001f]/;
 
 function getSettings() {
-	const config = vscode.workspace.getConfiguration("beetrees");
+	const config = vscode.workspace.getConfiguration("beehaviour");
 	const viewport = config.get("referenceViewport") || {};
 	const keybinds = Object.assign(
 		{ Delete: "F", Duplicate: "G", DuplicateNewFile: "J", Edit: "K", AddNode: "Space", Help: "H" },
@@ -253,7 +253,7 @@ class UnusedTaskFiles {
 		this.timer = setTimeout(() => {
 			this.running = this.running
 				.then(() => this.refresh())
-				.catch((error) => console.error("BeeTrees unused task files:", error));
+				.catch((error) => console.error("BeeHaviour unused task files:", error));
 		}, 500);
 	}
 
@@ -356,8 +356,8 @@ const ACCESSIBILITY_HELP = [
 	"Enter edits the fields of a node. Enter or Escape in a field goes back to the node.",
 	"Focus on a node selects it. Delete or Backspace deletes the selected nodes.",
 	"Shift and an arrow key move the node and its children. Add Alt for large steps.",
-	"Shift+F10 or the context menu key opens the node actions: connect, disconnect, move, resize, duplicate, edit and delete. All actions are also in the Command Palette, with the prefix \"BeeTrees\".",
-	"The single-key shortcuts come from the \"beetrees.keybinds\" setting. An empty value turns a key off. You can also bind the BeeTrees commands in the Keyboard Shortcuts editor.",
+	"Shift+F10 or the context menu key opens the node actions: connect, disconnect, move, resize, duplicate, edit and delete. All actions are also in the Command Palette, with the prefix \"BeeHaviour\".",
+	"The single-key shortcuts come from the \"beehaviour.keybinds\" setting. An empty value turns a key off. You can also bind the BeeHaviour commands in the Keyboard Shortcuts editor.",
 	"Open as Text shows the tree as JSON."
 ].join("\n\n");
 
@@ -484,7 +484,7 @@ class TreeEditorProvider {
 				node ? node.name + ": " + problem.message : problem.message,
 				problem.severity === "error" ? vscode.DiagnosticSeverity.Error : vscode.DiagnosticSeverity.Warning
 			);
-			diagnostic.source = "BeeTrees";
+			diagnostic.source = "BeeHaviour";
 			return diagnostic;
 		}));
 		session.panel.webview.postMessage({ type: "problems", problems: problems });
@@ -493,7 +493,7 @@ class TreeEditorProvider {
 	scheduleValidate(session) {
 		clearTimeout(session.validateTimer);
 		session.validateTimer = setTimeout(() => {
-			this.validate(session).catch((error) => console.error("BeeTrees validation:", error));
+			this.validate(session).catch((error) => console.error("BeeHaviour validation:", error));
 		}, 300);
 	}
 
@@ -505,7 +505,7 @@ class TreeEditorProvider {
 		if (!session) {
 			return;
 		}
-		const nodeId = arg && typeof arg.beetreesNodeId === "string" ? arg.beetreesNodeId : undefined;
+		const nodeId = arg && typeof arg.beehaviourNodeId === "string" ? arg.beehaviourNodeId : undefined;
 		session.panel.webview.postMessage({ type: "command", command: command, nodeId: nodeId });
 	}
 
@@ -635,7 +635,7 @@ class TreeEditorProvider {
 				this.scheduleValidate(session);
 			}),
 			vscode.workspace.onDidChangeConfiguration((event) => {
-				if (event.affectsConfiguration("beetrees") || event.affectsConfiguration("workbench.reduceMotion")) {
+				if (event.affectsConfiguration("beehaviour") || event.affectsConfiguration("workbench.reduceMotion")) {
 					panel.webview.postMessage({ type: "settings", settings: getSettings() });
 				}
 			})
@@ -657,18 +657,18 @@ class TreeEditorProvider {
 					// Apply edits one after the other, in the order they come in
 					session.queue = session.queue
 						.then(() => this.applyTree(session, message.tree, message.editId))
-						.catch((error) => vscode.window.showErrorMessage("BeeTrees: " + error.message));
+						.catch((error) => vscode.window.showErrorMessage("BeeHaviour: " + error.message));
 					break;
 				case "openTask":
-					this.openTask(document, message.nodeId).catch((error) => vscode.window.showErrorMessage("BeeTrees: " + error.message));
+					this.openTask(document, message.nodeId).catch((error) => vscode.window.showErrorMessage("BeeHaviour: " + error.message));
 					break;
 				case "openTree":
-					this.openTree(message.name).catch((error) => vscode.window.showErrorMessage("BeeTrees: " + error.message));
+					this.openTree(message.name).catch((error) => vscode.window.showErrorMessage("BeeHaviour: " + error.message));
 					break;
 				case "renameTree":
 					session.queue = session.queue
 						.then(() => this.renameTree(session, message.name))
-						.catch((error) => vscode.window.showErrorMessage("BeeTrees: " + error.message));
+						.catch((error) => vscode.window.showErrorMessage("BeeHaviour: " + error.message));
 					break;
 				case "requestSuggestions": {
 					const find = SUGGESTIONS[message.kind];
@@ -681,7 +681,7 @@ class TreeEditorProvider {
 					openAsText(document.uri);
 					break;
 				case "error":
-					vscode.window.showWarningMessage("BeeTrees: " + message.message);
+					vscode.window.showWarningMessage("BeeHaviour: " + message.message);
 					break;
 				case "pickConnectTarget":
 					this.pickConnectTarget(session, message);
@@ -757,8 +757,8 @@ class TreeEditorProvider {
 			<div class="help-logo" aria-hidden="true"><span class="codicon codicon-type-hierarchy"></span></div>
 			<div class="help-titles">
 				<h2 id="help-title" class="help-title">Behavior Trees</h2>
-				<div class="help-version">BeeTrees for Visual Studio Code</div>
-				<div class="help-credits">Originally built by tyridge77. Forked to heck by defaultio. BeeTrees by devSparkle.</div>
+				<div class="help-version">BeeHaviour for Visual Studio Code</div>
+				<div class="help-credits">Originally built by tyridge77. Forked to heck by defaultio. BeeHaviour by devSparkle.</div>
 			</div>
 			<button class="close" data-close="help" data-tooltip="Close" aria-label="Close Help"><span class="codicon codicon-close" aria-hidden="true"></span></button>
 		</div>
@@ -875,7 +875,7 @@ class TreeEditorProvider {
 		const node = tree.nodes.find((other) => other.id === nodeId);
 		const task = node && node.task ? tree.tasks.find((other) => other.id === node.task) : undefined;
 		if (!task) {
-			vscode.window.showWarningMessage("BeeTrees: This task has no task file.");
+			vscode.window.showWarningMessage("BeeHaviour: This task has no task file.");
 			return;
 		}
 		const uri = taskUri(document.uri, task);
@@ -899,12 +899,12 @@ class TreeEditorProvider {
 
 	async openTree(name) {
 		if (!name) {
-			vscode.window.showWarningMessage("BeeTrees: This Tree node has no TreeID.");
+			vscode.window.showWarningMessage("BeeHaviour: This Tree node has no TreeID.");
 			return;
 		}
 		const file = await findTreeFile(name);
 		if (!file) {
-			vscode.window.showWarningMessage("BeeTrees: There is no behavior tree with the name \"" + name + "\" in the workspace.");
+			vscode.window.showWarningMessage("BeeHaviour: There is no behavior tree with the name \"" + name + "\" in the workspace.");
 			return;
 		}
 		await vscode.commands.executeCommand("vscode.openWith", file, VIEW_TYPE);
@@ -918,7 +918,7 @@ class TreeEditorProvider {
 		const document = session.document;
 		const problem = validateTreeName(newName);
 		if (problem) {
-			vscode.window.showWarningMessage("BeeTrees: " + problem);
+			vscode.window.showWarningMessage("BeeHaviour: " + problem);
 			session.panel.webview.postMessage({ type: "update", tree: format.parseTree(document.getText()) });
 			return;
 		}
@@ -934,7 +934,7 @@ class TreeEditorProvider {
 		const newFolder = vscode.Uri.joinPath(parent, newName);
 
 		if (folderMatches && await exists(newFolder)) {
-			vscode.window.showWarningMessage("BeeTrees: The folder \"" + newName + "\" already exists.");
+			vscode.window.showWarningMessage("BeeHaviour: The folder \"" + newName + "\" already exists.");
 			session.panel.webview.postMessage({ type: "update", tree: tree });
 			return;
 		}
@@ -1037,7 +1037,7 @@ async function openEditor(uri) {
 		target = vscode.window.activeTextEditor.document.uri;
 	}
 	if (!target) {
-		vscode.window.showWarningMessage("BeeTrees: Select a tree folder or a " + TREE_FILE + " file.");
+		vscode.window.showWarningMessage("BeeHaviour: Select a tree folder or a " + TREE_FILE + " file.");
 		return;
 	}
 	try {
@@ -1079,7 +1079,7 @@ async function openTreeTabInEditor(tab) {
 	if (!(input instanceof vscode.TabInputText) || !input.uri.path.endsWith("/" + TREE_FILE) || tab.isDirty) {
 		return;
 	}
-	if (!vscode.workspace.getConfiguration("beetrees").get("openTreesInEditor", true) || textByChoice.has(input.uri.toString())) {
+	if (!vscode.workspace.getConfiguration("beehaviour").get("openTreesInEditor", true) || textByChoice.has(input.uri.toString())) {
 		return;
 	}
 	let json;
@@ -1105,16 +1105,16 @@ async function openTreeTabInEditor(tab) {
 }
 
 function activate(context) {
-	const diagnostics = vscode.languages.createDiagnosticCollection("beetrees");
+	const diagnostics = vscode.languages.createDiagnosticCollection("beehaviour");
 	context.subscriptions.push(diagnostics);
 	const provider = new TreeEditorProvider(context, diagnostics);
 	// Marks the task files that no tree uses in the Explorer
 	new UnusedTaskFiles().register(context);
 	for (const command of WEBVIEW_COMMANDS) {
-		context.subscriptions.push(vscode.commands.registerCommand("beetrees." + command, (arg) => provider.runWebviewCommand(command, arg)));
+		context.subscriptions.push(vscode.commands.registerCommand("beehaviour." + command, (arg) => provider.runWebviewCommand(command, arg)));
 	}
 	context.subscriptions.push(
-		vscode.commands.registerCommand("beetrees.accessibilityHelp", () => vscode.window.showInformationMessage(
+		vscode.commands.registerCommand("beehaviour.accessibilityHelp", () => vscode.window.showInformationMessage(
 			"Behavior Tree Editor: Accessibility Help",
 			{ modal: true, detail: ACCESSIBILITY_HELP }
 		)),
@@ -1122,13 +1122,13 @@ function activate(context) {
 			webviewOptions: { retainContextWhenHidden: true },
 			supportsMultipleEditorsPerDocument: true
 		}),
-		vscode.commands.registerCommand("beetrees.newTree", newTree),
-		vscode.commands.registerCommand("beetrees.openEditor", openEditor),
-		vscode.commands.registerCommand("beetrees.openAsText", openAsText),
+		vscode.commands.registerCommand("beehaviour.newTree", newTree),
+		vscode.commands.registerCommand("beehaviour.openEditor", openEditor),
+		vscode.commands.registerCommand("beehaviour.openAsText", openAsText),
 		// Keep the paths of task files correct when files or folders move in VS Code
 		vscode.workspace.onWillRenameFiles((event) => {
 			event.waitUntil(provider.taskRenameEdit(event.files).catch((error) => {
-				console.error("BeeTrees rename:", error);
+				console.error("BeeHaviour rename:", error);
 				provider.releaseTreeEdits();
 				return new vscode.WorkspaceEdit();
 			}));
@@ -1136,7 +1136,7 @@ function activate(context) {
 		vscode.workspace.onDidRenameFiles(() => provider.releaseTreeEdits()),
 		vscode.window.tabGroups.onDidChangeTabs((event) => {
 			for (const tab of event.opened) {
-				openTreeTabInEditor(tab).catch((error) => console.error("BeeTrees:", error));
+				openTreeTabInEditor(tab).catch((error) => console.error("BeeHaviour:", error));
 			}
 		}),
 		// When the file closes, the choice of text ends

@@ -553,7 +553,7 @@
 	// Copy and paste
 
 	// The clipboard text of copied nodes is JSON with this marker
-	const CLIPBOARD_MARKER = "beetrees.nodes";
+	const CLIPBOARD_MARKER = "beehaviour.nodes";
 
 	// The selected nodes as clipboard text. A connection is copied only when both of its nodes are selected.
 	function copySelection() {
@@ -2237,10 +2237,10 @@
 		}
 		els.helpBinds.appendChild(list);
 		const note = el("div", "bind-note", [
-			"Change the keybinds with the \"beetrees.keybinds\" setting. An empty value turns a key off.",
+			"Change the keybinds with the \"beehaviour.keybinds\" setting. An empty value turns a key off.",
 			"Mouse:\n" +
 				"• Drag the background or scroll to pan.\n" +
-				"• Ctrl+scroll, a trackpad pinch or the zoom buttons zoom. The \"beetrees.mouseWheel\" setting can make scroll zoom.\n" +
+				"• Ctrl+scroll, a trackpad pinch or the zoom buttons zoom. The \"beehaviour.mouseWheel\" setting can make scroll zoom.\n" +
 				"• Drag a node onto the trash, or click its trash button, to delete it.\n" +
 				"• Click a node or a line to select it. Shift+click selects more, or removes one from the selection. Delete, Backspace or the Delete keybind deletes the selection. Drag a selected node to move all selected nodes. Copy and paste the selected nodes with their connections to each other.\n" +
 				"• Drag from the bottom circle of a node to another node to connect them. Drag from the top circle to connect the node to a parent. You can also click a circle, then click the other node.\n" +
@@ -2249,7 +2249,7 @@
 			"Keyboard:\n" +
 				"• Tab moves to the tree.\n" +
 				"• A node from Add Node becomes a child of the focused node.\n" +
-				"• All actions are also in the Command Palette (\"BeeTrees\").\n" +
+				"• All actions are also in the Command Palette (\"BeeHaviour\").\n" +
 				"• Alt+F1 opens the accessibility help."
 		].join("\n\n"));
 		els.helpBinds.appendChild(note);
@@ -2315,11 +2315,11 @@
 		const max = info(node).MaxOutputs;
 		return JSON.stringify({
 			webviewSection: "node",
-			beetreesNodeId: node.id,
-			beetreesCanConnect: node.type !== "Comment" && max !== 0,
-			beetreesHasParent: !!parentOf(node.id),
-			beetreesIsTask: node.type === "Task",
-			beetreesCanEdit: node.type === "Task" || node.type === "Tree",
+			beehaviourNodeId: node.id,
+			beehaviourCanConnect: node.type !== "Comment" && max !== 0,
+			beehaviourHasParent: !!parentOf(node.id),
+			beehaviourIsTask: node.type === "Task",
+			beehaviourCanEdit: node.type === "Task" || node.type === "Tree",
 			preventDefaultContextMenuItems: true
 		});
 	}
@@ -2328,7 +2328,7 @@
 		const actions = [];
 		const ctx = JSON.parse(nodeContext(node));
 		const parent = parentOf(node.id);
-		if (ctx.beetreesCanConnect) {
+		if (ctx.beehaviourCanConnect) {
 			actions.push({ label: "$(arrow-down) Connect To...", description: "Makes another node a child of this node", command: "connectTo" });
 		}
 		if (parent) {
@@ -2336,10 +2336,10 @@
 		}
 		actions.push({ label: "$(move) Move...", description: "Moves the node to the next place that you click", command: "moveNode" });
 		actions.push({ label: "$(screen-normal) Resize...", command: "resizeNode" });
-		if (ctx.beetreesCanEdit) {
+		if (ctx.beehaviourCanEdit) {
 			actions.push({ label: "$(edit) " + (node.type === "Task" ? "Edit Task" : "Open Tree"), command: "editNode" });
 		}
-		if (ctx.beetreesIsTask) {
+		if (ctx.beehaviourIsTask) {
 			actions.push({ label: "$(file-symlink-file) Duplicate", description: "Uses the same task file", command: "duplicateNode" });
 			actions.push({ label: "$(copy) Duplicate with New File", description: "Uses a copy of the task file", command: "duplicateNodeNewFile" });
 		} else {
@@ -3161,7 +3161,7 @@
 	// ---------------------------------------------------------------
 	// Keyboard input
 
-	// A keybind from the "beetrees.keybinds" setting. "Space" is the space bar. An empty value is off (WCAG 2.1.4).
+	// A keybind from the "beehaviour.keybinds" setting. "Space" is the space bar. An empty value is off (WCAG 2.1.4).
 	function matchesBind(key, bind) {
 		if (typeof bind !== "string" || bind === "") {
 			return false;

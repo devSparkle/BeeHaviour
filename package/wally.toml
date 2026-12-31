@@ -1,8 +1,9 @@
 [package]
-name = "devsparkle/beetrees"
-description = "Behaviour Trees in Roblox with BeeTrees!"
+name = "devsparkle/beehaviour"
+description = "Behaviour Trees in Roblox with BeeHaviour!"
 version = "0.1.0"
 license = "GPL-3.0-only"
 registry = "https://github.com/UpliftGames/wally-index"
+repository = "https://github.com/devSparkle/BeeHaviour"
 realm = "shared"
 private = true
