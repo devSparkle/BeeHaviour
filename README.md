@@ -7,6 +7,7 @@ A visual behavior tree editor for Visual Studio Code, based on the awesome work 
 This repository is split into two parts. The intructions for getting started with either of them are in their respective READMEs.
 
 - [`extension/`](extension/README.md): the Visual Studio Code extension.
+- [`package/`](package/README.md): the Roblox package.
 
 ## License and credits
 
